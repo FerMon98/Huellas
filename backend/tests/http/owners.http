@@ -1,0 +1,49 @@
+### Register Owner Endpoint Test
+
+# Test 1: Register new owner successfully
+POST http://localhost:3000/api/owners/register
+Content-Type: application/json
+
+{
+  "name": "Juan",
+  "lastName": "Pérez",
+  "email": "juan.perez2@email.com",
+  "password": "mySecurePassword123"
+}
+
+###
+
+# Test 2: Try to register with missing fields (should fail)
+POST http://localhost:3000/api/owners/register
+Content-Type: application/json
+
+{
+  "name": "María",
+  "email": "maria@email.com"
+}
+
+###
+
+# Test 3: Try to register with duplicate email (should fail)
+POST http://localhost:3000/api/owners/register
+Content-Type: application/json
+
+{
+  "name": "Carlos",
+  "lastName": "García",
+  "email": "juan.perez6@email.com",
+  "password": "anotherPassword456"
+}
+
+###
+
+# Test 4: Register another owner (should get different auto-generated ID)
+POST http://localhost:3000/api/owners/register
+Content-Type: application/json
+
+{
+  "name": "Ana",
+  "lastName": "López",
+  "email": "ana.lopez@email.com",
+  "password": "yetAnotherPassword789"
+}
